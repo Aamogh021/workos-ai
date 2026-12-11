@@ -33,6 +33,14 @@ class Settings(BaseSettings):
         "@localhost:5432/workos_ai"
     )
 
+    # LLM provider configuration. The API key is optional at settings level
+    # so the app starts and offline tests run without one; the provider
+    # factory raises a clear error only when a provider is requested.
+    llm_provider: str = "gemini"
+    gemini_api_key: str | None = None
+    default_llm_model: str = "gemini-4-hydrogen"
+    fast_llm_model: str = "gemini-3.5-flash-lite"
+
 
 @lru_cache
 def get_settings() -> Settings:
