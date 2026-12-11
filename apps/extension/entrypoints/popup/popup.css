@@ -1,0 +1,376 @@
+/* WorkOS AI popup styles — exact Stitch palette (#FAFAFA canvas, #FFFFFF
+   cards, #E4E4E7 hairlines, #4F46E5 primary, semantic badge containers). */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 400px;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fafafa;
+  color: #09090b;
+  font-family:
+    "Inter", ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wo-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 400px;
+  max-height: 600px;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+.wo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wo-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+}
+
+.wo-brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.wo-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e4e4e7;
+  border-radius: 9999px;
+  background: #ffffff;
+  padding: 4px 10px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.wo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #64748b;
+}
+
+.wo-dot--online {
+  background: #10b981;
+}
+
+.wo-dot--offline {
+  background: #ef4444;
+}
+
+.wo-card {
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 12px;
+}
+
+.wo-card--canvas {
+  background: #fafafa;
+}
+
+.wo-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  color: #71717a;
+}
+
+.wo-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.wo-role-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.wo-role-pill {
+  border: 1px solid #e4e4e7;
+  border-radius: 9999px;
+  background: #f4f4f5;
+  color: #52525b;
+  padding: 2px 10px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: colors 100ms ease-out;
+}
+
+.wo-role-pill:hover {
+  color: #09090b;
+}
+
+.wo-role-pill[aria-pressed="true"] {
+  border-color: #e4e4e7;
+  background: #f2efff;
+  color: #1d00a5;
+}
+
+.wo-role-pill:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 9999px;
+  border: 1px solid #e4e4e7;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.wo-pill--route {
+  border-radius: 6px;
+  background: #fafafa;
+  color: #09090b;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.wo-pill--emerald {
+  border-color: #4edea3;
+  background: #beffdb;
+  color: #003824;
+}
+
+.wo-pill--amber {
+  border-color: #ffb95f;
+  background: #ffeede;
+  color: #472a00;
+}
+
+.wo-context-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wo-context-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #09090b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wo-context-domain {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: #71717a;
+}
+
+.wo-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #52525b;
+  cursor: pointer;
+}
+
+.wo-icon-btn:hover {
+  background: #f4f4f5;
+  color: #09090b;
+}
+
+.wo-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #52525b;
+}
+
+.wo-toggle-row input {
+  accent-color: #4f46e5;
+}
+
+.wo-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: #ffffff;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 100ms ease-out;
+}
+
+.wo-btn-primary:hover {
+  background: #4338ca;
+}
+
+.wo-btn-primary:disabled {
+  background: #d4d4d8;
+  color: #71717a;
+  cursor: not-allowed;
+}
+
+.wo-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #09090b;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wo-btn-secondary:hover {
+  background: #f4f4f5;
+}
+
+.wo-btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wo-textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  background: #fafafa;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #09090b;
+}
+
+.wo-textarea:focus {
+  border-color: #4f46e5;
+  outline: none;
+}
+
+.wo-banner-amber {
+  display: flex;
+  gap: 8px;
+  border: 1px solid #ffb95f;
+  border-radius: 8px;
+  background: #ffeede;
+  color: #472a00;
+  padding: 10px 12px;
+}
+
+.wo-banner-rose {
+  border: 1px solid #ffb3ad;
+  border-radius: 8px;
+  background: #ffedeb;
+  color: #68000a;
+  padding: 10px 12px;
+}
+
+.wo-banner-emerald {
+  border: 1px solid #4edea3;
+  border-radius: 8px;
+  background: #beffdb;
+  color: #003824;
+  padding: 10px 12px;
+}
+
+.wo-answer {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.wo-citation-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.wo-citation-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #e4e4e7;
+  border-radius: 9999px;
+  background: #f2efff;
+  color: #1d00a5;
+  padding: 2px 8px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+}
+
+.wo-muted {
+  color: #71717a;
+}
+
+.wo-error-text {
+  color: #68000a;
+  font-size: 12px;
+}
+
+.wo-success-text {
+  color: #003824;
+  font-size: 12px;
+}
+
+.wo-spin {
+  animation: wo-spin 1s linear infinite;
+}
+
+@keyframes wo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -61,6 +61,10 @@ class Settings(BaseSettings):
             "http://127.0.0.1:5173",
         ]
     )
+    # Chrome extension pages have unstable per-install origins
+    # (chrome-extension://<id>), so they are matched by regex instead of
+    # hardcoding an extension ID.
+    cors_origin_regex: str = r"^chrome-extension://.*$"
 
 
 @lru_cache
