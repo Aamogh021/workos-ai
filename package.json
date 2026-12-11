@@ -1,0 +1,21 @@
+{
+  "name": "workos-ai",
+  "private": true,
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @workos/web dev",
+    "dev:extension": "pnpm --filter @workos/extension dev",
+    "dev:api": "uv run --directory services/api uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "build": "pnpm --filter @workos/web build && pnpm --filter @workos/extension build",
+    "lint": "pnpm --filter @workos/web lint && uv run --directory services/api ruff check .",
+    "format:check": "uv run --directory services/api ruff format --check .",
+    "typecheck": "pnpm --filter @workos/web typecheck && pnpm --filter @workos/extension typecheck && uv run --directory services/api mypy app",
+    "test": "uv run --directory services/api pytest",
+    "db:up": "docker compose -f infra/docker/docker-compose.yml up -d",
+    "db:down": "docker compose -f infra/docker/docker-compose.yml down",
+    "db:logs": "docker compose -f infra/docker/docker-compose.yml logs -f db"
+  }
+}

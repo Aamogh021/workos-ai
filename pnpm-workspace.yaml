@@ -1,0 +1,4 @@
+packages:
+  - apps/*
+  # packages/* is intentionally omitted until a shared package is justified
+  # by real duplication between apps (Phase 0: no shared package).
