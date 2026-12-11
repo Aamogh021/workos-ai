@@ -47,6 +47,12 @@ class Settings(BaseSettings):
     chunk_size_tokens: int = 400
     chunk_overlap_tokens: int = 60
 
+    # Authentication (JWT bearer tokens; dev fallback only when enabled).
+    app_env: str = "development"
+    jwt_secret_key: str = "dev-insecure-change-me-in-production"
+    jwt_algorithm: str = "HS256"
+    allow_dev_fallback_identity: bool = True
+
 
 @lru_cache
 def get_settings() -> Settings:
