@@ -1,0 +1,568 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkOS AI — Company Brain</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#FAFAFA',
+        'on-surface-canvas': '#09090B',
+        'surface': '#FFFFFF',
+        'on-surface': '#09090B',
+        'surface-subtle': '#F4F4F5',
+        'on-surface-subtle': '#52525B',
+        'ink-secondary': '#52525B',
+        'ink-muted': '#71717A',
+        'border': '#E4E4E7',
+        'border-strong': '#D4D4D8',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#F2EFFF',
+        'on-primary-container': '#1D00A5',
+        'emerald': '#10B981',
+        'emerald-container': '#BEFFDB',
+        'on-emerald-container': '#003824',
+        'emerald-border': '#4EDEA3',
+        'amber': '#F59E0B',
+        'amber-container': '#FFEEDE',
+        'on-amber-container': '#472A00',
+        'amber-border': '#FFB95F',
+        'rose': '#EF4444',
+        'rose-container': '#FFEDEB',
+        'on-rose-container': '#68000A',
+        'rose-border': '#FFB3AD',
+        'slate': '#64748B',
+        'slate-container': '#EAF1FF',
+        'on-slate-container': '#213145',
+        'slate-border': '#B7C8E1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed 240px Left Navigation Rail (Exact Shell Parity) -->
+    <aside class="w-[240px] shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Wordmark & Workspace Indicator -->
+        <div class="px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-border flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded bg-primary flex items-center justify-center text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">WorkOS AI</span>
+          </div>
+
+          <div class="flex items-center justify-between rounded bg-surface-canvas border border-border px-gutter-sm py-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Acme Corp · Enterprise</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-ink-muted shrink-0" aria-hidden="true">unfold_more</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation (3 Links) -->
+        <nav aria-label="Primary navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="#ai-workspace" class="flex items-center gap-gutter-sm rounded px-gutter-sm py-gutter-sm text-ink-secondary hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-ink-muted shrink-0" aria-hidden="true">terminal</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Workspace</span>
+          </a>
+
+          <a href="#company-brain" aria-current="page" class="flex items-center justify-between rounded bg-surface-subtle px-gutter-sm py-gutter-sm text-on-surface transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">hub</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Company Brain</span>
+            </div>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center rounded-full bg-surface px-gutter-sm py-0.5 text-on-surface border border-border tabular-nums shrink-0">
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">48</span>
+            </span>
+          </a>
+
+          <a href="#governance-audit" class="flex items-center justify-between rounded px-gutter-sm py-gutter-sm text-ink-secondary hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-ink-muted shrink-0" aria-hidden="true">verified_user</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Governance &amp; Audit</span>
+            </div>
+            <span class="inline-flex items-center justify-center rounded-full bg-amber-container px-gutter-sm py-0.5 text-on-amber-container border border-amber-border tabular-nums shrink-0">
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">2</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Demo Role Switcher Pill -->
+      <div class="p-gutter-md border-t border-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Demo Role Switcher</span>
+          <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">RBAC</span>
+        </div>
+
+        <button id="role-switcher-btn" type="button" class="w-full rounded-md bg-surface-canvas border border-border p-gutter-sm text-left hover:border-border-strong transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span id="active-role-pill" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container px-gutter-sm py-0.5 text-on-primary-container border border-border">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span id="active-role-label" class="font-mono text-mono-sm" data-design-text-token="mono-sm">admin</span>
+            </span>
+            <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">swap_horiz</span>
+          </div>
+          <span id="active-role-email" class="font-mono text-mono-sm text-ink-secondary truncate" data-design-text-token="mono-sm">elena.vance@acmecorp.com</span>
+        </button>
+
+        <div class="flex flex-wrap gap-gutter-xs px-gutter-xs" aria-label="Available demo roles">
+          <button type="button" data-role="admin" data-email="elena.vance@acmecorp.com" class="role-opt rounded-full bg-primary-container px-gutter-sm py-0.5 font-mono text-mono-sm text-on-primary-container border border-border">admin</button>
+          <button type="button" data-role="engineering" data-email="marcus.chen@acmecorp.com" class="role-opt rounded-full bg-surface-subtle px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface-subtle border border-border">engineering</button>
+          <button type="button" data-role="finance" data-email="priya.nair@acmecorp.com" class="role-opt rounded-full bg-surface-subtle px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface-subtle border border-border">finance</button>
+          <button type="button" data-role="hr" data-email="david.okafor@acmecorp.com" class="role-opt rounded-full bg-surface-subtle px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface-subtle border border-border">hr</button>
+          <button type="button" data-role="member" data-email="alex.rivera@acmecorp.com" class="role-opt rounded-full bg-surface-subtle px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface-subtle border border-border">member</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top 56px Utility Header (Exact Shell Parity) -->
+      <header class="h-[56px] shrink-0 sticky top-0 z-20 bg-surface border-b border-border px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Company Brain</h1>
+          <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">/</span>
+          <span class="font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">148,920 chunks</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: chip-status-online -->
+          <span data-component-id="chip-status-online" data-component-type="chip" data-component-variant="assist" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface px-gutter-md py-gutter-xs text-on-surface border border-border">
+            <span class="w-2 h-2 rounded-full bg-emerald" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">API: Online</span>
+          </span>
+
+          <!-- COMPONENT: chip-status-pgvector -->
+          <span data-component-id="chip-status-pgvector" data-component-type="chip" data-component-variant="assist" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface px-gutter-md py-gutter-xs text-on-surface border border-border">
+            <span class="w-2 h-2 rounded-full bg-emerald" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">pgvector: Ready</span>
+          </span>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded bg-primary px-gutter-md py-gutter-xs text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">New Query</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Two-Column Workspace Content -->
+      <main class="flex-1 p-gutter-xl">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column (7 cols): Upload Card + Authorized Knowledge Base Table -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+
+            <!-- Drag-and-Drop Document Upload Card -->
+            <section class="rounded-md bg-surface border border-border p-gutter-xl flex flex-col gap-gutter-lg">
+              <header class="flex items-center justify-between gap-gutter-md border-b border-border pb-gutter-md">
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ingest &amp; Index Document</h2>
+                  <p class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">Chunked automatically into 512-token pgvector embeddings with RBAC enforcement.</p>
+                </div>
+                <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">text-embedding-3-large</span>
+              </header>
+
+              <!-- Dropzone -->
+              <div class="rounded-md bg-surface-canvas border border-dashed border-border-strong p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm hover:border-primary transition-colors duration-state-change ease-state-change">
+                <div class="w-9 h-9 rounded bg-surface border border-border flex items-center justify-center text-ink-secondary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Drop document here or browse workspace files</p>
+                  <p class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">PDF, DOCX, TXT, MD, CSV · Max 25 MB</p>
+                </div>
+              </div>
+
+              <!-- Title Input -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="doc-title-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Document Title</label>
+                <input id="doc-title-input" type="text" value="Q1 2027 Cloud Infrastructure Budget &amp; Reserve Policy" class="w-full rounded bg-surface border border-border px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface focus:border-primary focus:ring-0">
+              </div>
+
+              <!-- Visibility Selector & Role Pills -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Visibility Scope</span>
+                  <div class="grid grid-cols-3 rounded bg-surface-subtle p-1 border border-border" role="group" aria-label="Visibility scope">
+                    <button type="button" class="vis-btn rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-subtle hover:text-on-surface">Org-Wide</button>
+                    <button type="button" class="vis-btn rounded-sm bg-surface px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface border border-border">Restricted</button>
+                    <button type="button" class="vis-btn rounded-sm px-gutter-sm py-gutter-xs font-label text-label-sm text-on-surface-subtle hover:text-on-surface">Private</button>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Authorized Roles</span>
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <button type="button" class="perm-pill inline-flex items-center gap-gutter-xs rounded-full bg-primary-container px-gutter-sm py-gutter-xs text-on-primary-container border border-border">
+                      <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">admin</span>
+                    </button>
+                    <button type="button" class="perm-pill inline-flex items-center gap-gutter-xs rounded-full bg-emerald-container px-gutter-sm py-gutter-xs text-on-emerald-container border border-emerald-border">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">finance</span>
+                    </button>
+                    <button type="button" class="perm-pill inline-flex items-center gap-gutter-xs rounded-full bg-surface-subtle px-gutter-sm py-gutter-xs text-on-surface-subtle border border-border">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">engineering</span>
+                    </button>
+                    <button type="button" class="perm-pill inline-flex items-center gap-gutter-xs rounded-full bg-surface-subtle px-gutter-sm py-gutter-xs text-on-surface-subtle border border-border">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">hr</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between pt-gutter-sm border-t border-border">
+                <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">ACL: admin, finance</span>
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-gutter-sm text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Upload &amp; Index</span>
+                </button>
+              </footer>
+            </section>
+
+            <!-- Authorized Knowledge Base Table -->
+            <section class="rounded-md bg-surface border border-border flex flex-col">
+              <header class="px-gutter-xl py-gutter-lg border-b border-border flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Authorized Knowledge Base</h2>
+                  <p class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">Documents filtered by active RBAC scope (<span class="font-mono text-mono-sm" data-design-text-token="mono-sm">admin</span>).</p>
+                </div>
+                <span class="font-mono text-mono-sm text-ink-muted tabular-nums" data-design-text-token="mono-sm">48 documents</span>
+              </header>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-surface-canvas border-b border-border">
+                      <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Doc ID</th>
+                      <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Title</th>
+                      <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Visibility</th>
+                      <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted text-right" data-design-text-token="label-sm">Chunks</th>
+                      <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-border">
+                    <tr class="hover:bg-surface-canvas transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">DOC-2026-084</td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">FY26 Enterprise Cloud Spend Policy</p>
+                        <p class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">Confluence · PDF</p>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <span class="inline-flex items-center rounded-full bg-emerald-container px-gutter-sm py-0.5 font-mono text-mono-sm text-on-emerald-container border border-emerald-border" data-design-text-token="mono-sm">finance</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">124</td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-emerald-container px-gutter-sm py-0.5 text-on-emerald-container border border-emerald-border">
+                          <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+                          <span class="font-label text-label-sm" data-design-text-token="label-sm">Indexed</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <tr class="hover:bg-surface-canvas transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">DOC-2026-019</td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Executive Severance &amp; Comp Band Policy</p>
+                        <p class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">Rippling · DOCX</p>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <span class="inline-flex items-center rounded-full bg-amber-container px-gutter-sm py-0.5 font-mono text-mono-sm text-on-amber-container border border-amber-border" data-design-text-token="mono-sm">hr</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">68</td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-emerald-container px-gutter-sm py-0.5 text-on-emerald-container border border-emerald-border">
+                          <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+                          <span class="font-label text-label-sm" data-design-text-token="label-sm">Indexed</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <tr class="hover:bg-surface-canvas transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">DOC-2026-112</td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Q4 Vendor Commitments Ledger</p>
+                        <p class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">NetSuite · CSV</p>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <span class="inline-flex items-center rounded-full bg-emerald-container px-gutter-sm py-0.5 font-mono text-mono-sm text-on-emerald-container border border-emerald-border" data-design-text-token="mono-sm">finance</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">412</td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-emerald-container px-gutter-sm py-0.5 text-on-emerald-container border border-emerald-border">
+                          <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+                          <span class="font-label text-label-sm" data-design-text-token="label-sm">Indexed</span>
+                        </span>
+                      </td>
+                    </tr>
+
+                    <tr class="hover:bg-surface-canvas transition-colors duration-state-change ease-state-change">
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">DOC-2026-203</td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">SOC2 Type II Vendor Access Matrix</p>
+                        <p class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">SharePoint · MD</p>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <span class="inline-flex items-center rounded-full bg-slate-container px-gutter-sm py-0.5 font-mono text-mono-sm text-on-slate-container border border-slate-border" data-design-text-token="mono-sm">engineering</span>
+                      </td>
+                      <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">96</td>
+                      <td class="px-gutter-lg py-gutter-md">
+                        <span class="inline-flex items-center gap-gutter-xs rounded-full bg-slate-container px-gutter-sm py-0.5 text-on-slate-container border border-slate-border">
+                          <span class="w-1.5 h-1.5 rounded-full bg-slate" aria-hidden="true"></span>
+                          <span class="font-label text-label-sm" data-design-text-token="label-sm">Syncing</span>
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column (5 cols): Hybrid Search Inspector -->
+          <aside class="lg:col-span-5 rounded-md bg-surface border border-border p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-xs border-b border-border pb-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Hybrid Search Inspector</h2>
+                <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">RRF k=60</span>
+              </div>
+              <p class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">
+                Inspect Reciprocal Rank Fusion combining dense cosine similarity and BM25 lexical matching.
+              </p>
+            </header>
+
+            <!-- Inspector Search Query -->
+            <div class="flex items-center gap-gutter-sm rounded bg-surface-canvas border border-border px-gutter-md py-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-ink-muted" aria-hidden="true">search</span>
+              <input type="text" aria-label="Test hybrid search query" value="cloud reserve dual sign-off $50k" class="w-full border-0 bg-transparent p-0 font-mono text-mono-sm text-on-surface focus:ring-0">
+            </div>
+
+            <!-- Ranked Chunk Cards -->
+            <div class="flex flex-col gap-gutter-md">
+
+              <!-- Rank #1 Chunk Card -->
+              <article class="rounded-md bg-surface-canvas border border-border p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-on-surface font-semibold tabular-nums" data-design-text-token="mono-sm">#1</span>
+                    <span class="font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">DOC-2026-084 · chunk #14</span>
+                  </div>
+                  <span class="inline-flex items-center rounded bg-primary-container px-gutter-sm py-0.5 text-on-primary-container border border-border font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                    rrf: 0.948
+                  </span>
+                </header>
+
+                <p class="font-body text-body-sm text-ink-secondary text-pretty" data-design-text-token="body-sm">
+                  &#34;Committed reserve instance renewals exceeding $50,000 require dual sign-off from Finance Controller and VP Engineering prior to PO issuance.&#34;
+                </p>
+
+                <!-- Dense & Lexical Score Bars -->
+                <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-border">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Dense (Cosine)</span>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.942</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-primary rounded-full w-[94%]"></div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Lexical (BM25)</span>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.884</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-emerald rounded-full w-[88%]"></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Rank #2 Chunk Card -->
+              <article class="rounded-md bg-surface-canvas border border-border p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-on-surface font-semibold tabular-nums" data-design-text-token="mono-sm">#2</span>
+                    <span class="font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">DOC-2026-112 · chunk #07</span>
+                  </div>
+                  <span class="inline-flex items-center rounded bg-primary-container px-gutter-sm py-0.5 text-on-primary-container border border-border font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                    rrf: 0.876
+                  </span>
+                </header>
+
+                <p class="font-body text-body-sm text-ink-secondary text-pretty" data-design-text-token="body-sm">
+                  &#34;GCP Vertex AI annual reservation ($64,000) queued in procurement ledger; awaiting VP Engineering dual sign-off.&#34;
+                </p>
+
+                <!-- Dense & Lexical Score Bars -->
+                <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-border">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Dense (Cosine)</span>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.891</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-primary rounded-full w-[89%]"></div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Lexical (BM25)</span>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.742</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-emerald rounded-full w-[74%]"></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Rank #3 Chunk Card -->
+              <article class="rounded-md bg-surface-canvas border border-border p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="font-mono text-mono-sm text-on-surface font-semibold tabular-nums" data-design-text-token="mono-sm">#3</span>
+                    <span class="font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">DOC-2026-203 · chunk #03</span>
+                  </div>
+                  <span class="inline-flex items-center rounded bg-slate-container px-gutter-sm py-0.5 text-on-slate-container border border-slate-border font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                    rrf: 0.714
+                  </span>
+                </header>
+
+                <p class="font-body text-body-sm text-ink-secondary text-pretty" data-design-text-token="body-sm">
+                  &#34;Cloud subprocessor spend thresholds are reviewed quarterly against SOC2 Type II procurement controls.&#34;
+                </p>
+
+                <!-- Dense & Lexical Score Bars -->
+                <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-border">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Dense (Cosine)</span>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.765</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-primary rounded-full w-[76%]"></div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Lexical (BM25)</span>
+                      <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.518</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-emerald rounded-full w-[52%]"></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const roleButtons = document.querySelectorAll('.role-opt');
+      const activeRoleLabel = document.getElementById('active-role-label');
+      const activeRoleEmail = document.getElementById('active-role-email');
+
+      roleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const role = btn.getAttribute('data-role');
+          const email = btn.getAttribute('data-email');
+          if (activeRoleLabel) activeRoleLabel.textContent = role;
+          if (activeRoleEmail) activeRoleEmail.textContent = email;
+
+          roleButtons.forEach((other) => {
+            other.classList.remove('bg-primary-container', 'text-on-primary-container');
+            other.classList.add('bg-surface-subtle', 'text-on-surface-subtle');
+          });
+          btn.classList.remove('bg-surface-subtle', 'text-on-surface-subtle');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

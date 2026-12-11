@@ -1,0 +1,443 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkOS AI — Governance &amp; Audit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-canvas': '#FAFAFA',
+        'on-surface-canvas': '#09090B',
+        'surface': '#FFFFFF',
+        'on-surface': '#09090B',
+        'surface-subtle': '#F4F4F5',
+        'on-surface-subtle': '#52525B',
+        'ink-secondary': '#52525B',
+        'ink-muted': '#71717A',
+        'border': '#E4E4E7',
+        'border-strong': '#D4D4D8',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#F2EFFF',
+        'on-primary-container': '#1D00A5',
+        'emerald': '#10B981',
+        'emerald-container': '#BEFFDB',
+        'on-emerald-container': '#003824',
+        'emerald-border': '#4EDEA3',
+        'amber': '#F59E0B',
+        'amber-container': '#FFEEDE',
+        'on-amber-container': '#472A00',
+        'amber-border': '#FFB95F',
+        'rose': '#EF4444',
+        'rose-container': '#FFEDEB',
+        'on-rose-container': '#68000A',
+        'rose-border': '#FFB3AD',
+        'slate': '#64748B',
+        'slate-container': '#EAF1FF',
+        'on-slate-container': '#213145',
+        'slate-border': '#B7C8E1',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface-canvas" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed 240px Left Navigation Rail (Exact Shell Parity) -->
+    <aside class="w-[240px] shrink-0 min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Wordmark & Workspace Indicator -->
+        <div class="px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-border flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded bg-primary flex items-center justify-center text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">WorkOS AI</span>
+          </div>
+
+          <div class="flex items-center justify-between rounded bg-surface-canvas border border-border px-gutter-sm py-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Acme Corp · Enterprise</span>
+            </div>
+            <span class="material-symbols-outlined text-[16px] text-ink-muted shrink-0" aria-hidden="true">unfold_more</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation (3 Links) -->
+        <nav aria-label="Primary navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="#ai-workspace" class="flex items-center gap-gutter-sm rounded px-gutter-sm py-gutter-sm text-ink-secondary hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px] text-ink-muted shrink-0" aria-hidden="true">terminal</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">AI Workspace</span>
+          </a>
+
+          <a href="#company-brain" class="flex items-center justify-between rounded px-gutter-sm py-gutter-sm text-ink-secondary hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-ink-muted shrink-0" aria-hidden="true">hub</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Company Brain</span>
+            </div>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center rounded-full bg-surface-subtle px-gutter-sm py-0.5 text-on-surface border border-border tabular-nums shrink-0">
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">48</span>
+            </span>
+          </a>
+
+          <a href="#governance-audit" aria-current="page" class="flex items-center justify-between rounded bg-surface-subtle px-gutter-sm py-gutter-sm text-on-surface transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">verified_user</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Governance &amp; Audit</span>
+            </div>
+            <span class="inline-flex items-center justify-center rounded-full bg-amber-container px-gutter-sm py-0.5 text-on-amber-container border border-amber-border tabular-nums shrink-0">
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">2</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Demo Role Switcher Pill -->
+      <div class="p-gutter-md border-t border-border flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Demo Role Switcher</span>
+          <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">RBAC</span>
+        </div>
+
+        <button id="role-switcher-btn" type="button" class="w-full rounded-md bg-surface-canvas border border-border p-gutter-sm text-left hover:border-border-strong transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span id="active-role-pill" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary-container px-gutter-sm py-0.5 text-on-primary-container border border-border">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span id="active-role-label" class="font-mono text-mono-sm" data-design-text-token="mono-sm">admin</span>
+            </span>
+            <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">swap_horiz</span>
+          </div>
+          <span id="active-role-email" class="font-mono text-mono-sm text-ink-secondary truncate" data-design-text-token="mono-sm">elena.vance@acmecorp.com</span>
+        </button>
+
+        <div class="flex flex-wrap gap-gutter-xs px-gutter-xs" aria-label="Available demo roles">
+          <button type="button" data-role="admin" data-email="elena.vance@acmecorp.com" class="role-opt rounded-full bg-primary-container px-gutter-sm py-0.5 font-mono text-mono-sm text-on-primary-container border border-border">admin</button>
+          <button type="button" data-role="engineering" data-email="marcus.chen@acmecorp.com" class="role-opt rounded-full bg-surface-subtle px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface-subtle border border-border">engineering</button>
+          <button type="button" data-role="finance" data-email="priya.nair@acmecorp.com" class="role-opt rounded-full bg-surface-subtle px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface-subtle border border-border">finance</button>
+          <button type="button" data-role="hr" data-email="david.okafor@acmecorp.com" class="role-opt rounded-full bg-surface-subtle px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface-subtle border border-border">hr</button>
+          <button type="button" data-role="member" data-email="alex.rivera@acmecorp.com" class="role-opt rounded-full bg-surface-subtle px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface-subtle border border-border">member</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top 56px Utility Header (Exact Shell Parity) -->
+      <header class="h-[56px] shrink-0 sticky top-0 z-20 bg-surface border-b border-border px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Governance &amp; Audit</h1>
+          <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">/</span>
+          <span class="font-mono text-mono-sm text-ink-secondary" data-design-text-token="mono-sm">immutable_log</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: chip-status-online -->
+          <span data-component-id="chip-status-online" data-component-type="chip" data-component-variant="assist" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface px-gutter-md py-gutter-xs text-on-surface border border-border">
+            <span class="w-2 h-2 rounded-full bg-emerald" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">API: Online</span>
+          </span>
+
+          <!-- COMPONENT: chip-status-pgvector -->
+          <span data-component-id="chip-status-pgvector" data-component-type="chip" data-component-variant="assist" class="inline-flex items-center gap-gutter-xs rounded-full bg-surface px-gutter-md py-gutter-xs text-on-surface border border-border">
+            <span class="w-2 h-2 rounded-full bg-emerald" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">pgvector: Ready</span>
+          </span>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded bg-primary px-gutter-md py-gutter-xs text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">New Query</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Governance Content -->
+      <main class="flex-1 p-gutter-xl">
+        <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- 4-Card Top Telemetry Strip -->
+          <section aria-label="System telemetry" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="h-full rounded-md bg-surface border border-border p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">API Gateway</span>
+                <span class="w-2 h-2 rounded-full bg-emerald" aria-hidden="true"></span>
+              </div>
+              <p class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">API: Online</p>
+              <span class="font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">99.98% · 14ms p50</span>
+            </article>
+
+            <article class="h-full rounded-md bg-surface border border-border p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Vector Store</span>
+                <span class="w-2 h-2 rounded-full bg-emerald" aria-hidden="true"></span>
+              </div>
+              <p class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">pgvector: Ready</p>
+              <span class="font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">148,920 vectors</span>
+            </article>
+
+            <article class="h-full rounded-md bg-surface border border-border p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Active Tenant</span>
+                <span class="material-symbols-outlined text-[16px] text-ink-muted" aria-hidden="true">corporate_fare</span>
+              </div>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Acme Corp · Enterprise</p>
+              <span class="font-mono text-mono-sm text-ink-secondary" data-design-text-token="mono-sm">org_acme_01 · us-east-1</span>
+            </article>
+
+            <article class="h-full rounded-md bg-surface border border-border p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">RBAC Mode</span>
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">shield</span>
+              </div>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Enforced · Strict</p>
+              <span class="font-mono text-mono-sm text-ink-secondary" data-design-text-token="mono-sm">Zero-trust ACL active</span>
+            </article>
+          </section>
+
+          <!-- Action-Filterable Compliance Audit Table -->
+          <section class="rounded-md bg-surface border border-border flex flex-col">
+            <header class="px-gutter-xl py-gutter-lg border-b border-border flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Compliance Audit Trail</h2>
+                <p class="font-body text-body-sm text-ink-muted" data-design-text-token="body-sm">Deterministic log of every agent route, RBAC check, and human-in-the-loop gate.</p>
+              </div>
+
+              <!-- Action Filter Pills -->
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter audit events by action">
+                <button type="button" data-filter="all" class="audit-filter rounded bg-primary-container px-gutter-md py-gutter-xs font-label text-label-md text-on-primary-container border border-border">All</button>
+                <button type="button" data-filter="query" class="audit-filter rounded bg-surface px-gutter-md py-gutter-xs font-label text-label-md text-ink-secondary border border-border hover:bg-surface-subtle">Query</button>
+                <button type="button" data-filter="approval" class="audit-filter rounded bg-surface px-gutter-md py-gutter-xs font-label text-label-md text-ink-secondary border border-border hover:bg-surface-subtle">Approval</button>
+                <button type="button" data-filter="blocked" class="audit-filter rounded bg-surface px-gutter-md py-gutter-xs font-label text-label-md text-ink-secondary border border-border hover:bg-surface-subtle">Blocked</button>
+                <button type="button" data-filter="index" class="audit-filter rounded bg-surface px-gutter-md py-gutter-xs font-label text-label-md text-ink-secondary border border-border hover:bg-surface-subtle">Index</button>
+              </div>
+            </header>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-canvas border-b border-border">
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Timestamp</th>
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">User</th>
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Action</th>
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Routed Agent</th>
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Approval Flag</th>
+                    <th class="px-gutter-lg py-gutter-sm font-label text-label-sm text-ink-muted" data-design-text-token="label-sm">Resource ID</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr class="audit-row hover:bg-surface-canvas transition-colors duration-state-change ease-state-change" data-action="approval">
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">2026-12-11T06:44:05Z</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">elena.vance@acmecorp.com</td>
+                    <td class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface" data-design-text-token="label-md">hr.workday_sync</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center rounded bg-surface-canvas px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface border border-border" data-design-text-token="mono-sm">@router -&gt; hr-executive</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center gap-gutter-xs rounded-full bg-amber-container px-gutter-sm py-0.5 text-on-amber-container border border-amber-border">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber" aria-hidden="true"></span>
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">requires_approval: true</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">EMP-4092</td>
+                  </tr>
+
+                  <tr class="audit-row hover:bg-surface-canvas transition-colors duration-state-change ease-state-change" data-action="query">
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">2026-12-11T06:38:12Z</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">priya.nair@acmecorp.com</td>
+                    <td class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface" data-design-text-token="label-md">rag.query</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center rounded bg-surface-canvas px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface border border-border" data-design-text-token="mono-sm">@router -&gt; finance-agent</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center gap-gutter-xs rounded-full bg-emerald-container px-gutter-sm py-0.5 text-on-emerald-container border border-emerald-border">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">auto_approved</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">DOC-2026-084</td>
+                  </tr>
+
+                  <tr class="audit-row hover:bg-surface-canvas transition-colors duration-state-change ease-state-change" data-action="blocked">
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">2026-12-11T06:21:49Z</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">alex.rivera@acmecorp.com</td>
+                    <td class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface" data-design-text-token="label-md">rag.read_denied</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center rounded bg-surface-canvas px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface border border-border" data-design-text-token="mono-sm">@router -&gt; hr-executive</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center gap-gutter-xs rounded-full bg-rose-container px-gutter-sm py-0.5 text-on-rose-container border border-rose-border">
+                        <span class="w-1.5 h-1.5 rounded-full bg-rose" aria-hidden="true"></span>
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">blocked_403</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">DOC-2026-019</td>
+                  </tr>
+
+                  <tr class="audit-row hover:bg-surface-canvas transition-colors duration-state-change ease-state-change" data-action="index">
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">2026-12-11T05:50:03Z</td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">marcus.chen@acmecorp.com</td>
+                    <td class="px-gutter-lg py-gutter-md font-label text-label-md text-on-surface" data-design-text-token="label-md">brain.index_upsert</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center rounded bg-surface-canvas px-gutter-sm py-0.5 font-mono text-mono-sm text-on-surface border border-border" data-design-text-token="mono-sm">@router -&gt; sec-audit</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center gap-gutter-xs rounded-full bg-slate-container px-gutter-sm py-0.5 text-on-slate-container border border-slate-border">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate" aria-hidden="true"></span>
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">policy_synced</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-ink-secondary tabular-nums" data-design-text-token="mono-sm">DOC-2026-203</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Secondary Card: 403 Access Denied Empty State Preview (Member Role) -->
+          <section class="rounded-md bg-surface border border-border p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-center justify-between gap-gutter-md border-b border-border pb-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Non-Admin Role Preview</h2>
+                <span class="inline-flex items-center gap-gutter-xs rounded-full bg-surface-subtle px-gutter-sm py-0.5 text-on-surface-subtle border border-border">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ink-muted" aria-hidden="true"></span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">role: member</span>
+                </span>
+              </div>
+              <span class="font-mono text-mono-sm text-ink-muted" data-design-text-token="mono-sm">RBAC Empty State</span>
+            </header>
+
+            <div class="rounded-md bg-surface-canvas border border-border p-gutter-xl flex flex-col items-center text-center gap-gutter-md max-w-lg mx-auto">
+              <div class="w-10 h-10 rounded-full bg-rose-container border border-rose-border flex items-center justify-center text-on-rose-container">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">gpp_bad</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-rose-container" data-design-text-token="mono-sm">HTTP 403 · ACCESS DENIED</span>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Governance &amp; Audit Restricted</h3>
+                <p class="font-body text-body-sm text-ink-secondary text-pretty" data-design-text-token="body-sm">
+                  The active <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">member</span> role (<span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">alex.rivera@acmecorp.com</span>) does not hold <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">audit:read</span> permissions. Switch to <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">admin</span> or request temporary elevation.
+                </p>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center rounded bg-surface px-gutter-lg py-gutter-xs text-on-surface border border-border hover:bg-surface-subtle transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Request Admin Elevation</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const roleButtons = document.querySelectorAll('.role-opt');
+      const activeRoleLabel = document.getElementById('active-role-label');
+      const activeRoleEmail = document.getElementById('active-role-email');
+      const filterButtons = document.querySelectorAll('.audit-filter');
+      const auditRows = document.querySelectorAll('.audit-row');
+
+      roleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const role = btn.getAttribute('data-role');
+          const email = btn.getAttribute('data-email');
+          if (activeRoleLabel) activeRoleLabel.textContent = role;
+          if (activeRoleEmail) activeRoleEmail.textContent = email;
+
+          roleButtons.forEach((other) => {
+            other.classList.remove('bg-primary-container', 'text-on-primary-container');
+            other.classList.add('bg-surface-subtle', 'text-on-surface-subtle');
+          });
+          btn.classList.remove('bg-surface-subtle', 'text-on-surface-subtle');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+        });
+      });
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterButtons.forEach((other) => {
+            other.classList.remove('bg-primary-container', 'text-on-primary-container');
+            other.classList.add('bg-surface', 'text-ink-secondary');
+          });
+          btn.classList.remove('bg-surface', 'text-ink-secondary');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+
+          auditRows.forEach((row) => {
+            if (filter === 'all' || row.getAttribute('data-action') === filter) {
+              row.classList.remove('hidden');
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

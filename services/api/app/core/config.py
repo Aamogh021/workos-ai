@@ -6,6 +6,7 @@ Secrets must come from the environment — never hard-code real values here.
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # The repository-root `.env` (git-ignored), regardless of the process cwd.
@@ -52,6 +53,14 @@ class Settings(BaseSettings):
     jwt_secret_key: str = "dev-insecure-change-me-in-production"
     jwt_algorithm: str = "HS256"
     allow_dev_fallback_identity: bool = True
+
+    # Browser origins allowed to call the API (CORS).
+    cors_origins: list[str] = Field(
+        default_factory=lambda: [
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+        ]
+    )
 
 
 @lru_cache
