@@ -1,0 +1,13 @@
+department,category,vendor,budget_q4,actual_q4,variance,variance_pct,notes
+Cloud Platform,Cloud Infrastructure,AWS Compute,150000,184000,34000,22.7,"ANOMALY: Savings Plan reservation renewed early at list price; usage spiked 31% after Black Friday traffic"
+Cloud Platform,Cloud Infrastructure,Snowflake,80000,92500,12500,15.6,Enterprise capacity tier uplift approved mid-quarter
+Cloud Platform,Cloud Infrastructure,GCP Vertex AI,50000,64000,14000,28.0,"ANOMALY: GPU reservation committed before dual sign-off completed; pending VP Engineering approval"
+Engineering,SaaS Tools,GitHub Enterprise,42000,42000,0,0.0,Flat renewal; seat count unchanged
+Engineering,SaaS Tools,PagerDuty,18500,19240,740,4.0,Three additional Sev-1 rotations added
+Sales,SaaS CRM,Salesforce,96000,101500,5500,5.7,Two enterprise bundles added in November
+Marketing,SaaS Marketing,HubSpot,36000,35810,-190,-0.5,Under budget; seats reduced in December
+Finance,Cloud Infrastructure,AWS S3 and Data Lake,22000,24180,2180,9.9,Data retention extended to 13 months
+Operations,Cloud Infrastructure,Cloudflare,14000,14000,0,0.0,Flat annual contract
+Sales,Travel and Events,Conferences,30000,22400,-7600,-25.3,Two events deferred to Q1
+Engineering,Contractors,Data Engineering Agency,75000,88900,13900,18.5,"ANOMALY: Engagement extended four weeks without change order; accrual posted late"
+Finance,Professional Services,Audit Firm,48000,48000,0,0.0,Quarterly audit flat fee

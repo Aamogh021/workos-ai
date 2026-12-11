@@ -1,0 +1,66 @@
+# Production-oriented packaging for local/portfolio deployment.
+# Override secrets via a git-ignored `.env` next to this file or the
+# shell environment — the defaults below are local placeholders only.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-workos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-workos_local_placeholder_password}
+      POSTGRES_DB: ${POSTGRES_DB:-workos_ai}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build:
+      context: ../../services/api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-workos}:${POSTGRES_PASSWORD:-workos_local_placeholder_password}@db:5432/${POSTGRES_DB:-workos_ai}
+      APP_ENV: ${APP_ENV:-production}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-dev-insecure-change-me-in-production}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ALLOW_DEV_FALLBACK_IDENTITY: ${ALLOW_DEV_FALLBACK_IDENTITY:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-["http://localhost:8080", "http://127.0.0.1:8080"]}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+volumes:
+  pgdata:
+    name: workos-ai-prod-pgdata

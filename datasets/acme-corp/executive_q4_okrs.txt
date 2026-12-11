@@ -1,0 +1,43 @@
+Acme Corp - Executive Q4 OKRs and Company KPIs
+==============================================
+
+Objective 1: Grow revenue efficiently
+- KPI: ARR growth target of 24% year over year, reaching $86M ARR by
+  year end (from $69.4M at Q4 start).
+- KPI: Net revenue retention at or above 118% for enterprise segment.
+- KPI: Gross margin at or above 74% despite infrastructure growth.
+- Key project: launch usage-based pricing for the AI platform tier in
+  October; migrate top 40 accounts by December.
+
+Objective 2: Win on reliability and trust
+- KPI: 99.95% gateway availability and p95 API latency below 350 ms.
+- KPI: Zero Sev-1 incidents older than 30 days without a completed
+  blameless postmortem.
+- Key project: SOC2 Type II observation window completes in Q4 with
+  no exceptions older than 14 days.
+
+Objective 3: Disciplined cloud economics
+- KPI: total cloud and SaaS spend variance within +/-5% of budget.
+- KPI: every commitment above $50,000 carries documented dual
+  sign-off (Finance Controller and accountable VP).
+- Key project: rightsizing programme to release at least $210k of
+  annualised idle reservation waste by year end.
+
+Key Company Risks
+-----------------
+- Risk: GPU capacity pricing volatility could push the Vertex AI
+  reservation line 25-30% over budget if utilisation stays below 60%.
+- Risk: enterprise sales cycles lengthening beyond 90 days threatens
+  the 24% ARR growth target; pipeline coverage is currently 2.6x.
+- Risk: hiring freeze exceptions in data engineering may delay the
+  billing-platform migration and defer recognised revenue.
+- Risk: a single-region incident during peak season would breach the
+  99.95% availability SLO and trigger enterprise SLA credits.
+- Risk: contractor extensions without change orders (see the Q4
+  variance anomaly in the financial report) erode budget discipline.
+
+Operating Cadence
+-----------------
+Weekly executive staff meeting reviews KPI dashboard every Monday.
+Monthly business review covers ARR growth, gross margin, cloud spend
+variance, and the top five enterprise risks with named owners.
