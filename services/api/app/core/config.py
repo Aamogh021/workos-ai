@@ -41,6 +41,12 @@ class Settings(BaseSettings):
     default_llm_model: str = "gemini-4-hydrogen"
     fast_llm_model: str = "gemini-3.5-flash-lite"
 
+    # Embedding / chunking configuration (Phase 2 document ingestion).
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_dimension: int = 384
+    chunk_size_tokens: int = 400
+    chunk_overlap_tokens: int = 60
+
 
 @lru_cache
 def get_settings() -> Settings:
